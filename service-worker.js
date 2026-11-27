@@ -1,5 +1,5 @@
 // Planning Dispatch — Service Worker (mode hors-ligne)
-var CACHE = 'planning-v1';
+var CACHE = 'planning-v2';
 var ASSETS = [
   './',
   './index.html',
@@ -17,12 +17,12 @@ self.addEventListener('install', function (e) {
   );
 });
 
-// Activation : supprime les anciens caches
+// Activation : supprime les anciens caches de Planning (pas ceux de My Coach, sur le même site)
 self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(keys.map(function (k) {
-        if (k !== CACHE) return caches.delete(k);
+        if (k !== CACHE && k.indexOf('planning-') === 0) return caches.delete(k);
       }));
     }).then(function () { return self.clients.claim(); })
   );
